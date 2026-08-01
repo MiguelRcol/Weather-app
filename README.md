@@ -57,7 +57,7 @@ The theme button cycles through `Auto → Light → Dark`. A small `A` badge ind
 
 ### Requirements
 
-- Node.js 20 or newer
+- Node.js 22.22.2 or newer
 - A [Visual Crossing Weather API](https://www.visualcrossing.com/weather-api) key
 
 ### Installation
