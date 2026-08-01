@@ -146,17 +146,21 @@ If you outgrow these limits, the key can only be fully hidden by adding a small 
 
 ## Continuous integration and deployment
 
-`.github/workflows/deploy.yml` runs on every push and pull request against `main`:
+`.github/workflows/deploy.yml` runs on every push and pull request against the
+published production branch (`codex/atmos-premium-mvp`, with `main` also
+supported):
 
 1. Installs dependencies and runs the test suite (`npm test`).
 2. Builds the production bundle (`npm run build`).
-3. On pushes to `main` only, publishes `dist/` to GitHub Pages.
+3. On pushes to either supported production branch, publishes `dist/` to
+   GitHub Pages.
 
 To enable it:
 
 1. In the repository, add a secret named `VISUAL_CROSSING_API_KEY` under **Settings → Secrets and variables → Actions**.
 2. Under **Settings → Pages**, set **Source** to **GitHub Actions**.
-3. Push to `main` — the site will be published at `https://<username>.github.io/Weather-app/`.
+3. Push to the default branch — the site will be published at
+   `https://<username>.github.io/Weather-app/`.
 
 ## Production build
 
