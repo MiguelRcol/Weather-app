@@ -1,13 +1,188 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Weather App</title>
-</head>
-<body>
-  <main id="app">
-    <h1>Weather App</h1>
-  </main>
-</body>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Check current weather conditions and a five-day forecast for any city."
+    >
+    <meta name="theme-color" content="#0b1220">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+    <title>Atmos — Weather and forecast</title>
+  </head>
+  <body data-weather="default" data-color-theme="light" data-day-period="morning">
+    <div class="weather-atmosphere" aria-hidden="true">
+      <svg
+        class="atmosphere-svg"
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMaxYMin slice"
+        focusable="false"
+      >
+        <defs>
+          <linearGradient id="sky-wash" x1="0" y1="0" x2="1" y2="1">
+            <stop class="sky-stop sky-stop-top" offset="0%"></stop>
+            <stop class="sky-stop sky-stop-middle" offset="52%"></stop>
+            <stop class="sky-stop sky-stop-bottom" offset="100%"></stop>
+          </linearGradient>
+          <radialGradient id="celestial-halo">
+            <stop class="halo-stop halo-stop-core" offset="0%"></stop>
+            <stop class="halo-stop halo-stop-edge" offset="100%"></stop>
+          </radialGradient>
+          <linearGradient id="signal-line" x1="0" y1="0" x2="1" y2="1">
+            <stop class="signal-stop signal-stop-a" offset="0%"></stop>
+            <stop class="signal-stop signal-stop-b" offset="100%"></stop>
+          </linearGradient>
+        </defs>
+
+        <rect class="atmosphere-wash" width="1440" height="900" fill="url(#sky-wash)"></rect>
+
+        <g class="atmosphere-orbits">
+          <circle cx="1150" cy="245" r="108"></circle>
+          <circle cx="1150" cy="245" r="192"></circle>
+          <circle cx="1150" cy="245" r="300"></circle>
+          <path d="M760 245h780"></path>
+          <path d="M1150-145v780"></path>
+          <circle class="orbit-node orbit-node-a" cx="1318" cy="151" r="4"></circle>
+          <circle class="orbit-node orbit-node-b" cx="897" cy="405" r="3"></circle>
+        </g>
+
+        <g class="atmosphere-sun">
+          <circle class="celestial-halo" cx="1150" cy="245" r="176" fill="url(#celestial-halo)"></circle>
+          <circle class="sun-disc" cx="1150" cy="245" r="50"></circle>
+          <circle class="sun-ring" cx="1150" cy="245" r="64"></circle>
+        </g>
+
+        <g class="atmosphere-moon">
+          <circle class="celestial-halo" cx="1150" cy="245" r="176" fill="url(#celestial-halo)"></circle>
+          <path class="moon-disc" d="M1182 192a62 62 0 1 0 24 105 68 68 0 0 1-24-105Z"></path>
+          <circle class="moon-ring" cx="1150" cy="245" r="76"></circle>
+        </g>
+
+        <g class="atmosphere-stars">
+          <circle cx="1002" cy="108" r="2"></circle>
+          <circle cx="1278" cy="84" r="1.5"></circle>
+          <circle cx="1370" cy="198" r="2.4"></circle>
+          <circle cx="944" cy="286" r="1.4"></circle>
+          <circle cx="1315" cy="342" r="1.8"></circle>
+          <path d="m1038 173 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"></path>
+        </g>
+
+        <g class="atmosphere-clouds">
+          <path d="M811 462c49-47 116-53 166-19 34-74 140-87 190-15 70-30 155 5 172 77H811c-18 0-24-28 0-43Z"></path>
+          <path d="M900 524h431"></path>
+          <path d="M966 553h300"></path>
+        </g>
+
+        <g class="atmosphere-rain">
+          <path d="m942 563-38 86M1034 563l-38 86M1126 563l-38 86M1218 563l-38 86M1310 563l-38 86"></path>
+        </g>
+
+        <g class="atmosphere-snow">
+          <circle cx="942" cy="594" r="4"></circle>
+          <circle cx="1041" cy="636" r="3"></circle>
+          <circle cx="1134" cy="586" r="4"></circle>
+          <circle cx="1235" cy="635" r="3"></circle>
+          <circle cx="1324" cy="590" r="4"></circle>
+        </g>
+
+        <g class="atmosphere-horizon">
+          <path d="M625 738c204-100 426-112 665-36 60 19 121 29 183 30"></path>
+          <path d="M694 786c211-66 410-61 596 13 62 25 126 38 193 39"></path>
+          <path class="horizon-signal" d="M844 754c85-29 175-36 270-20 78 13 157 15 237 5" stroke="url(#signal-line)"></path>
+        </g>
+      </svg>
+    </div>
+
+    <main id="app">
+      <header class="app-header">
+        <a class="brand" href="./" aria-label="Atmos, home" data-i18n-aria-label="brand.home">
+          <span class="brand-mark" aria-hidden="true">A</span>
+          <span class="brand-name">Atmos</span>
+        </a>
+
+        <form id="search-form" class="search-form" role="search">
+          <label class="sr-only" for="location-input" data-i18n="search.label">
+            Search for a city or location
+          </label>
+          <span class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18">
+              <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.7"></circle>
+              <path d="m16 16 4 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path>
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="location-input"
+            name="location"
+            placeholder="E.g. New York, London or Tokyo"
+            data-i18n-placeholder="search.placeholder"
+            autocomplete="off"
+            enterkeyhint="search"
+            required
+          >
+          <button
+            id="search-button"
+            type="submit"
+            aria-label="Search"
+            data-i18n-aria-label="search.button"
+          >
+            <span class="button-label" data-i18n="search.button">Search</span>
+            <span class="search-arrow" aria-hidden="true">↗</span>
+          </button>
+        </form>
+
+        <div class="header-controls">
+          <div
+            id="language-toggle"
+            class="segmented-control language-toggle"
+            aria-label="Language"
+            data-i18n-aria-label="language.label"
+          >
+            <button type="button" data-language="en" aria-pressed="true">EN</button>
+            <button type="button" data-language="es" aria-pressed="false">ES</button>
+          </div>
+
+          <div
+            id="unit-toggle"
+            class="segmented-control unit-toggle"
+            aria-label="Temperature unit"
+            data-i18n-aria-label="units.label"
+          >
+            <button type="button" data-unit="celsius" aria-pressed="true">°C</button>
+            <button type="button" data-unit="fahrenheit" aria-pressed="false">°F</button>
+          </div>
+
+          <button
+            id="theme-toggle"
+            class="theme-toggle"
+            type="button"
+            data-theme-preference="auto"
+            aria-label="Current theme: Automatic. Click to change it."
+            title="Current theme: Automatic. Click to change it."
+          >
+            <svg class="theme-icon" data-theme-icon="light" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+            </svg>
+            <svg class="theme-icon" data-theme-icon="dark" viewBox="0 0 24 24" aria-hidden="true" hidden>
+              <path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+            </svg>
+            <span class="theme-auto-badge" aria-hidden="true">A</span>
+          </button>
+        </div>
+      </header>
+
+      <h1 id="page-title" class="sr-only" data-i18n="hero.title">What's the weather like?</h1>
+
+      <p id="weather-status" class="sr-only" role="status" aria-live="polite"></p>
+      <section id="weather-display" aria-busy="false"></section>
+
+      <footer class="app-footer">
+        <p data-i18n="footer.data">Weather data provided by Visual Crossing</p>
+      </footer>
+    </main>
+  </body>
 </html>
