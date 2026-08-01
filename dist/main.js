@@ -1,0 +1,1 @@
+(()=>{"use strict";console.log("Weather App is running")})();
