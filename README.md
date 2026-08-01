@@ -4,6 +4,10 @@ Atmos is a responsive weather application that shows current conditions and a fi
 
 The interface starts in English and can be switched to Spanish at any time.
 
+Live preview 
+
+https://miguelrcol.github.io/Weather-app/
+
 ## Features
 
 - Search weather by city or location.
